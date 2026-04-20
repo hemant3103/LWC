@@ -1,0 +1,51 @@
+; saved on 2026.04.20
+; MomentumHedgeEA_LiveSafe_A_Fixed - XAUUSD "BOOK PROFIT ONLY" preset
+; Philosophy: take small, consistent profits; protect every gained USD aggressively;
+; avoid giveback; let account protection layers cut losers fast.
+;
+; === Trade ===
+InpLots=0.01||0.01||0.001000||0.100000||N
+InpDeviationPoints=50||50||1||500||N
+InpMagicBuy=260320264||260320264||1||2603202640||N
+InpMagicSell=260320265||260320265||1||2603202650||N
+InpOnlyM1=true||false||0||true||N
+InpMaxSpreadPoints=50||30.0||3.000000||300.000000||N
+; === Entry / Reentry ===
+; Slower reentry to avoid chasing after a profit is booked
+InpReentryMinDelaySec=15||8||1||80||N
+InpReentryForceSec=60||45||1||450||N
+InpReentryGapAbs=50||0.45||0.045000||4.500000||N
+InpReentryGapSpreadMult=1.5||1.25||0.125000||12.500000||N
+; === Momentum Close Logic ===
+; Smaller target, tighter retrace -> book profit quickly, no giveback
+InpCloseTargetPips=25||40.0||4.000000||400.000000||N
+InpCloseRetracePips=4||10.0||1.000000||100.000000||N
+InpCloseLevelStepPips=5||10.0||1.000000||100.000000||N
+InpCloseAutoPipSize=true||false||0||true||N
+InpClosePipSize=0.1||0.1||0.010000||1.000000||N
+; === Main Cycle Reset ===
+; Tighter cycle reset so we don't let a losing cycle balloon
+InpEnableCycleReset=true||false||0||true||N
+InpCycleResetPips=200||320.0||32.000000||3200.000000||N
+; === Float Protection (PRIMARY profit-booking layer) ===
+; Arm the lock at a small USD gain, exit on a tiny pullback
+UseFloatLock=true||false||0||true||N
+FloatLockMinUSD=3.0||5.0||0.500000||50.000000||N
+FloatLockDropUSD=1.0||3.0||0.300000||30.000000||N
+; === Account Protection (ENABLED to protect booked equity) ===
+UseHWM=true||false||0||true||N
+MaxDDFromPeakPct=3.0||10.0||1.000000||100.000000||N
+UseDailyLimit=true||false||0||true||N
+DailyLossLimitUSD=15||30.0||3.000000||300.000000||N
+UseEmergencyFloatStop=true||false||0||true||N
+EmergencyFloatLossUSD=30.0||100.0||10.000000||1000.000000||N
+; === Pause Float Monitor ===
+; While paused, keep monitoring floats so a recovery spike can book profit and stop
+MonitorDuringPause=true||false||0||true||N
+PauseFloatTargetUSD=2.0||10.0||1.000000||100.000000||N
+; === Logging / Panel ===
+InpVerbose=true||false||0||true||N
+InpVerboseCloseDebug=false||false||0||true||N
+ShowPanel=true||false||0||true||N
+PanelX=10||10||1||100||N
+PanelY=30||30||1||300||N
